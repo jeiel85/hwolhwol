@@ -106,7 +106,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("빈 뜰에 바람이 지나가요.", "앞이 트이면 누구나 날 수 있어요.", "서두르지 않아도 차례는 와요.", "하늘은 넓어서 모두 자리가 있어요.", "오늘도 잘 보내 주었어요.")
 private val FACING = listOf("위쪽", "오른쪽", "아래쪽", "왼쪽")
 
 /** A bird on its way: flying off, or going up to what is in its way and back. [long] is how many seconds it takes, [t] how much of that has passed, from 0 to 1. */
@@ -227,7 +226,7 @@ private fun Play(flight: Flight, sound: Sound, soundOn: Boolean, setSound: () ->
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide) 60.dp else 0.dp).fillMaxWidth(if (wide) .42f else 1f), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).background(season.ground.copy(alpha = .9f)).padding(24.dp)) {
                 Text("${yard.birds}마리가 모두\n날아갔어요", color = season.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text((if (flight.bumps == 0) "한 번도 부딪히지 않았어요. " else "${flight.bumps}번 부딪혔지만 괜찮아요. ") + WORDS[yard.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = season.ink, fontSize = 16.sp)
+                Text((if (flight.bumps == 0) "한 번도 부딪히지 않았어요." else "${flight.bumps}번 부딪혔어요."), Modifier.padding(top = 8.dp, bottom = 20.dp), color = season.ink, fontSize = 16.sp)
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(season.ink, season.ground)) { Text("다음 뜰로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }

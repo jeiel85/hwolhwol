@@ -154,7 +154,7 @@ while True:
     press(where[c], lambda: steps()[k:] == [str(c)], f"bird {len(flown) + 1} flew from cell {c}"); flown.append(c)
     if len(flown) == 4: shot("2-flying")
 check(sorted(flown) == birds and [s for s in steps() if not s.startswith("x")] == [str(c) for c in flown], "every bird flew once, in the order they were touched")
-check(lambda: "다음 뜰로" in screen() and f"{left}마리가 모두" in screen() and "1번 부딪혔지만" in screen(), "the yard is empty, and the one bump is told")
+check(lambda: "다음 뜰로" in screen() and f"{left}마리가 모두" in screen() and "1번 부딪혔어요" in screen(), "the yard is empty, and the one bump is told")
 time.sleep(2); shot("3-done")
 tap((540, 2400 - low - 24 * D - 28 * D)); time.sleep(1.5); check(lambda: number() == 2, "the next yard came")
 
