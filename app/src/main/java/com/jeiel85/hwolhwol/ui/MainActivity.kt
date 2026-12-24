@@ -138,7 +138,8 @@ private fun Play(flight: Flight, sound: Sound, soundOn: Boolean, setSound: () ->
         val px = LocalDensity.current.density
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val wide = w > h; val bar = 60 * px; val gap = 12 * px
-        val area = if (wide) Rect(gap, bar, w * .58f, h - bar) else Rect(gap, bar, w - gap, h - bar - 4 * px)
+        // On a screen wider than tall the yard takes the whole height and both bars stand in the column beside it: eight rows would otherwise be too small to touch.
+        val area = if (wide) Rect(gap, gap, w * .58f, h - gap) else Rect(gap, bar, w - gap, h - bar - 4 * px)
         val plot = remember(w, h) { Plot(yard, area, 78 * px) }
         val c = plot.c
 
@@ -202,7 +203,7 @@ private fun Play(flight: Flight, sound: Sound, soundOn: Boolean, setSound: () ->
                 if (what != Yard.STUMP) onClick("날리기") { touch(cell); true }
             })
         }
-        Row(Modifier.fillMaxWidth().height(60.dp).padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.align(Alignment.TopEnd).fillMaxWidth(if (wide) .42f else 1f).height(60.dp).padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             // In a narrow window the title gives way before the buttons do.
             Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 Text("${yard.number}번째 뜰", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = season.ink, maxLines = 1, softWrap = false)
@@ -211,9 +212,9 @@ private fun Play(flight: Flight, sound: Sound, soundOn: Boolean, setSound: () ->
             Tool(if (soundOn) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff, if (soundOn) "소리 끄기" else "소리 켜기", season.ink, setSound)
             Tool(Icons.Outlined.GridView, "지나온 뜰 보기", season.ink, album)
         }
-        if (!finished) Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!finished) Row(Modifier.align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter).fillMaxWidth(if (wide) .42f else 1f).height(60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(if (yard.number < 3) "새를 누르면 보는 쪽으로 날아가요. 앞이 막힌 새는 기다려요" else "",
-                Modifier.weight(1f).padding(start = 4.dp), color = season.ink, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Modifier.weight(1f).padding(start = 4.dp), color = season.ink, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
             Tool(Icons.AutoMirrored.Outlined.Undo, "하나 되돌리기", season.ink) {
                 val cell = flight.undo() ?: return@Tool
                 // The bird is back on its cell at once, also if it was still on its way out.

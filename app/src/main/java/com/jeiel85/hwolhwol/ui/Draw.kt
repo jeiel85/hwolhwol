@@ -63,7 +63,7 @@ fun DrawScope.stump(at: Offset, c: Float) {
 fun DrawScope.bird(at: Offset, c: Float, way: Int, feather: Color, flap: Float = 0f, alpha: Float = 1f, grow: Float = 1f) {
     if (alpha <= 0f || c <= 0f) return
     val s = c * grow; val dark = lerp(feather, Color(0xFF4A3A2A), .22f).copy(alpha = alpha); val pale = lerp(feather, Color.White, .35f).copy(alpha = alpha)
-    drawOval(Color.Black.copy(alpha = .13f * alpha), at + Offset(-s * .27f, -s * .2f + s * (.07f + .1f * flap)), Size(s * .54f, s * .56f))
+    drawCircle(Color.Black.copy(alpha = .12f * alpha), s * .27f, at + Offset(0f, s * (.07f + .1f * flap)))
     rotate(way * 90f, at) {
         // Drawn facing up: the tail behind, the wings at the sides, then body, head, beak and eyes.
         drawPath(Path().apply { moveTo(at.x - s * .09f, at.y + s * .2f); lineTo(at.x + s * .09f, at.y + s * .2f); lineTo(at.x + s * .15f, at.y + s * .41f); lineTo(at.x - s * .15f, at.y + s * .41f); close() }, dark)
